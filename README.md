@@ -2,7 +2,7 @@
 
 🗂️ **Complete backup solution for Paperless-ngx Docker containers**
 
-Professional backup system with smart full/incremental strategy for optimal storage efficiency and reliable restores.
+Backup system with a full/incremental strategy for storage efficiency and reliable restores.
 
 ## 🎯 Smart Backup Strategy
 
@@ -13,7 +13,7 @@ Professional backup system with smart full/incremental strategy for optimal stor
 ### ✅ Benefits
 - **Space efficient**: Incremental backups save 80-90% storage
 - **Fast daily backups**: Only changed data is backed up
-- **Safe restores**: Never breaks - combines full + incremental perfectly
+- **Restores**: combines the latest full backup with all newer incremental backups
 - **Automatic cleanup**: Old backups are automatically removed
 
 ## 📋 What gets backed up

@@ -132,19 +132,19 @@ EOF
         # Originals
         docker exec "$CONTAINER_NAME" sh -c "
             cd /usr/src/paperless/media
-            find documents/originals -newer documents/originals -mtime -$INCREMENTAL_DAYS 2>/dev/null | tar -czf /tmp/originals_incremental.tar.gz -T - 2>/dev/null || echo 'Keine neuen Originals'
+            find documents/originals -type f -mtime -$INCREMENTAL_DAYS 2>/dev/null | tar -czf /tmp/originals_incremental.tar.gz -T - 2>/dev/null || echo 'Keine neuen Originals'
         " || warn "Incremental Originals fehlgeschlagen"
         
         # Archive
         docker exec "$CONTAINER_NAME" sh -c "
             cd /usr/src/paperless/media
-            find documents/archive -mtime -$INCREMENTAL_DAYS 2>/dev/null | tar -czf /tmp/archive_incremental.tar.gz -T - 2>/dev/null || echo 'Keine neuen Archive'
+            find documents/archive -type f -mtime -$INCREMENTAL_DAYS 2>/dev/null | tar -czf /tmp/archive_incremental.tar.gz -T - 2>/dev/null || echo 'Keine neuen Archive'
         " || warn "Incremental Archive fehlgeschlagen"
         
         # Thumbnails
         docker exec "$CONTAINER_NAME" sh -c "
             cd /usr/src/paperless/media
-            find documents/thumbnails -mtime -$INCREMENTAL_DAYS 2>/dev/null | tar -czf /tmp/thumbnails_incremental.tar.gz -T - 2>/dev/null || echo 'Keine neuen Thumbnails'
+            find documents/thumbnails -type f -mtime -$INCREMENTAL_DAYS 2>/dev/null | tar -czf /tmp/thumbnails_incremental.tar.gz -T - 2>/dev/null || echo 'Keine neuen Thumbnails'
         " || warn "Incremental Thumbnails fehlgeschlagen"
         
         # Dateien kopieren (falls sie existieren)

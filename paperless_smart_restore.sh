@@ -82,7 +82,7 @@ FULL_BACKUP=$(find "$BACKUP_BASE_DIR" -name "full_*" -type d | while read dir; d
     backup_date=$(basename "$dir" | sed 's/full_\([0-9]\{8\}\)_.*/\1/')
     formatted_date=$(echo "$backup_date" | sed 's/\([0-9]\{4\}\)\([0-9]\{2\}\)\([0-9]\{2\}\)/\1-\2-\3/')
     
-    if [[ "$formatted_date" <= "$RESTORE_DATE" ]]; then
+    if [[ "$formatted_date" < "$RESTORE_DATE" || "$formatted_date" == "$RESTORE_DATE" ]]; then
         echo "$formatted_date $dir"
     fi
 done | sort -r | head -n1 | cut -d' ' -f2)
@@ -101,7 +101,7 @@ INCREMENTAL_BACKUPS=$(find "$BACKUP_BASE_DIR" -name "incremental_*" -type d | wh
     backup_date=$(basename "$dir" | sed 's/incremental_\([0-9]\{8\}\)_.*/\1/')
     formatted_date=$(echo "$backup_date" | sed 's/\([0-9]\{4\}\)\([0-9]\{2\}\)\([0-9]\{2\}\)/\1-\2-\3/')
     
-    if [[ "$formatted_date" > "$FULL_BACKUP_DATE" && "$formatted_date" <= "$RESTORE_DATE" ]]; then
+    if [[ ( "$formatted_date" > "$FULL_BACKUP_DATE" || "$formatted_date" == "$FULL_BACKUP_DATE" ) && ( "$formatted_date" < "$RESTORE_DATE" || "$formatted_date" == "$RESTORE_DATE" ) ]]; then
         echo "$formatted_date $dir"
     fi
 done | sort)
